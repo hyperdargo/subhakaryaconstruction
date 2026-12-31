@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Track my trip | Subhakarya</title><meta name="robots" content="noindex"><meta name="theme-color" content="#081044">
+<link rel="manifest" href="/crm/track/manifest.webmanifest"><link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/crm/assets/app.css"><script type="module" src="/crm/track/track.js"></script><script type="module" src="/crm/assets/install.js"></script></head>
+<body class="track"><main>
+<div class="top"><p class="brand">Subhakarya <span id="who"></span></p><a href="/crm/">Office pages</a></div>
+<h1 id="title">Where are you going?</h1>
+<p id="signin" hidden>You are signed out. Trips on this phone are safe and will be sent after you <a href="/crm/?p=login">sign in</a>.</p>
+<div id="consent" class="consent" hidden><b>Before you start</b><ul>
+<li>Your location is recorded only between Start and Stop.</li>
+<li>The office can see it live, and the route afterwards.</li>
+<li>Trips are deleted after <span id="days">90</span> days.</li>
+<li>Keep this app open with the screen on. When the phone locks or you switch apps, the phone stops the GPS.</li></ul>
+<button class="btn" id="agree">I understand</button></div>
+<div id="choose"><ul class="visits" id="visits"></ul>
+<div class="field"><label for="purpose">Going somewhere else? Say where</label><input id="purpose" maxlength="120" autocomplete="off"></div></div>
+<button class="go" id="go" disabled>Start</button>
+<div class="readout" id="readout" hidden><div><b id="km">0.0 km</b>travelled</div><div><b id="time">0 min</b>on the way</div></div>
+<p class="state" id="state" role="status"></p>
+<p id="report" hidden><a href="/crm/">Write the visit report</a></p>
+<div id="install" hidden><button class="btn" type="button">Install the staff app</button><p></p></div>
+<noscript>This page needs JavaScript to read the GPS.</noscript>
+</main></body></html>

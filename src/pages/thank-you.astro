@@ -1,0 +1,11 @@
+---
+import Icon from '../components/Icon.astro';
+import Text from '../layouts/Text.astro';
+import { site } from '../data/site';
+---
+<Text title="One More Step – Subhakarya Construction" description="Your message is ready in WhatsApp. Press send to reach Subhakarya Construction." heading="Now press send" lead="Your message is waiting in the WhatsApp tab we just opened. Press send there so we can reply to you in the same chat." noindex>
+  <h2>What helps us most</h2>
+  <ul><li>Two or three photos of the problem, or of the plot.</li><li>A location pin, so the engineer finds you first time.</li><li>A time when someone is home.</li></ul>
+  <a class="btn btn-blue" href={`https://wa.me/${site.phoneIntl.replace('+', '')}`}><Icon name="whatsapp" />WhatsApp did not open</a>
+  <a class="btn btn-line" href={`tel:${site.phoneIntl}`}><Icon name="phone" />Call {site.phoneDisplay}</a>
+</Text>

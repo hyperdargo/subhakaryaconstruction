@@ -1,0 +1,13 @@
+---
+import PageHead from '../../components/PageHead.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Layout from '../../layouts/Layout.astro';
+import { home } from '../../data/home';
+---
+<Layout title="Construction Services in Kathmandu – Subhakarya Construction" description="Interior design, terrace waterproofing, painting, plumbing, house construction, renovation and seepage, structure or termite inspection in Kathmandu Valley." crumbs={[{ name: 'Services', path: '/services/' }]}>
+  <PageHead title="Services" lead="Hire us for a whole house or a single leaking bathroom. Every job starts with a free visit." />
+  <div class="wrap list"><ServiceList lang="en" level="h2" /></div>
+  <ContactForm t={home.en.contact} lang="en" />
+</Layout>
+<style>.list { padding-bottom: var(--s-6); }</style>

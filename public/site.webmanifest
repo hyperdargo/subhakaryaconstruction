@@ -1,0 +1,1 @@
+{ "name": "Subhakarya Construction", "short_name": "Subhakarya", "start_url": "/", "display": "browser", "background_color": "#fafbff", "theme_color": "#0a2ab8", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }] }

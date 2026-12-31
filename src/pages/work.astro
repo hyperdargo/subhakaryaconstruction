@@ -1,0 +1,38 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import Register from '../components/Register.astro';
+import Layout from '../layouts/Layout.astro';
+import { home } from '../data/home';
+const photos = [
+  { n: 'steel-lalitpur', c: 'Lalitpur. Steel frame, columns and first-floor beams.', a: 'Red steel columns and beams of a new building against a clear blue sky' },
+  { n: 'kapan-renovation', c: 'Kapan. New steel beams under an opened slab.', a: 'Steel beams supporting an opened-up slab during a house renovation, city houses behind' },
+  { n: 'terrace-2-prep', c: 'Terrace waterproofing. Clearing old grout before epoxy.', a: 'Worker in a helmet, mask and high-visibility vest sweeping dust from a tiled terrace' },
+  { n: 'terrace-4-grouted', c: 'The same tiles after epoxy grouting.', a: 'Tiled terrace corner with fresh dark epoxy grout lines beside potted plants' },
+  { n: 'railing', c: 'Stainless steel stair railing.', a: 'Polished steel stair railing with brass details beside granite steps' },
+  { n: 'kageshwori-grout', c: 'Kageshwori. Final pass on the tile joints.', a: 'Two workers in gloves filling tile joints on a terrace' },
+  { n: 'painting', c: 'Exterior painting on a new house.', a: 'Worker on scaffolding painting the upper wall of a new white house' },
+  { n: 'steel-roof', c: 'Lalitpur. The same frame, roofed, with brick infill going up.', a: 'Two-storey steel frame building with a metal roof and brick walls in progress' },
+];
+---
+<Layout title="Our Work in Kathmandu Valley – Subhakarya Construction" description="Photos and site videos from our waterproofing, renovation, steel structure and finishing work in Kapan, Lalitpur, Kageshwori, Lubhu, Tokha, Jorpati and more." crumbs={[{ name: 'Work', path: '/work/' }]}>
+  <PageHead title="Our work" lead="Photos from our own sites, taken on phones, mid-job. No stock pictures and no renders." />
+  <ul class="wrap wall">
+    {photos.map((p, i) => <li class={`p${i}`}><figure><div class="sweep"><Photo name={p.n} alt={p.a} sizes="(max-width: 720px) 100vw, 50vw" eager={i < 2} /></div><figcaption>{p.c}</figcaption></figure></li>)}
+  </ul>
+  <Register t={home.en.register} lang="en" link={false} />
+  <ContactForm t={home.en.contact} lang="en" />
+</Layout>
+<style>
+  .wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-4) var(--s-3); align-items: start; }
+  .sweep { overflow: hidden; border-radius: var(--round); }
+  li :global(img) { width: 100%; object-fit: cover; }
+  figcaption { margin-top: 0.65rem; font-weight: 600; line-height: 1.35; }
+  .p0 { grid-column: 1 / 9; } .p1 { grid-column: 9 / 13; align-self: end; }
+  .p2, .p3 { grid-column: span 4; } .p4 { grid-column: span 4; }
+  .p2 :global(img), .p3 :global(img), .p4 :global(img) { aspect-ratio: 3 / 4; }
+  .p5 { grid-column: 1 / 6; } .p6 { grid-column: 6 / 10; align-self: end; } .p7 { grid-column: 10 / 13; align-self: end; }
+  .p5 :global(img) { aspect-ratio: 1; }
+  @media (max-width: 720px) { .wall { grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--gap); } .wall li { grid-column: span 1; } .wall .p0 { grid-column: 1 / -1; } .wall .p1, .wall .p4 { grid-column: 1 / -1; } .wall .p4 :global(img) { aspect-ratio: 1; } .wall .p5 { grid-column: 1 / -1; } .wall .p5 :global(img), .wall .p6 :global(img), .wall .p7 :global(img) { aspect-ratio: 1; } }
+</style>

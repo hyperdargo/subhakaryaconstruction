@@ -1,0 +1,56 @@
+---
+import type { HomeText, Lang } from '../data/home';
+import { jobs } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { t: HomeText['register']; lang: Lang; heading?: 'h1' | 'h2'; link?: boolean }
+const { t, lang, link = true } = Astro.props;
+const ne = lang === 'ne';
+const proto = { place: '%%place%%', placeNe: '%%placeNe%%', work: '%%work%%', workNe: '%%workNe%%', posted: '', status: '%%status%%', proof: '%%proof%%' };
+const month = (iso: string): string => iso === '' ? '%%when%%' : new Intl.DateTimeFormat(ne ? 'ne-NP' : 'en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}-01T00:00:00Z`));
+---
+<section class="band wrap" aria-labelledby="reg-h">
+  <div class="head"><h2 id="reg-h">{t.title}</h2><p class="lead">{t.lead}</p></div>
+  <table>
+    <thead><tr>{t.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+    <tbody>
+      <Fragment set:html="<!--r:jobs-->" />{[proto, ...jobs].map((j, i) => (<>
+        <tr>
+          <th scope="row"><a href={j.proof} target="_blank" rel="noopener" title={t.watch}>{ne ? j.placeNe : j.place}<Icon name="out" size={22} /><span class="sr">, {t.watch}</span></a></th>
+          <td>{ne ? j.workNe : j.work}</td>
+          <td class="when">{month(j.posted)}</td>
+          <td><span class={`status ${j.status}`}>{i === 0 ? '%%statusText%%' : t.status[j.status as keyof typeof t.status]}</span></td>
+        </tr>{i === 0 && <Fragment set:html="<!--p-->" />}</>
+      ))}<Fragment set:html="<!--/r-->" />
+    </tbody>
+  </table>
+  {link && <a class="more" href="/work/">{t.all}<Icon name="arrow" /></a>}
+</section>
+<style>
+  .head { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-3) var(--s-5); align-items: end; }
+  table { width: 100%; margin-top: var(--s-5); border-collapse: collapse; }
+  th, td { text-align: left; font-weight: 400; padding: 0.95rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  thead th { font-size: var(--t-small); font-weight: 600; color: var(--ink-soft); padding-block: 0 0.5rem; border-bottom: 2px solid var(--ink); }
+  tbody tr { position: relative; transition: background-color 140ms, color 140ms; }
+  tbody th { width: 36%; font-size: var(--t-sub); font-weight: 700; letter-spacing: -0.012em; line-height: 1.2; }
+  tbody a { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+  tbody a::after { content: ''; position: absolute; inset: 0; }
+  tbody a :global(svg) { color: var(--red); opacity: 0; transform: translate(-6px, 4px); transition: opacity 160ms, transform 240ms var(--ease); }
+  td { font-size: 1.125rem; }
+  .when { white-space: nowrap; color: var(--ink-soft); }
+  .status { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; font-weight: 600; }
+  .status::before { content: ''; width: 0.8rem; height: 0.8rem; margin-top: -0.15rem; border: 2px solid var(--blue); }
+  .status.done::before { background: var(--blue); }
+  .status.ongoing::before { background: linear-gradient(to top, var(--blue) 50%, transparent 50%); }
+  @media (hover: hover) { tbody tr:hover { background: var(--plaster); } tbody tr:hover a :global(svg) { opacity: 1; transform: none; } }
+  tbody a:focus-visible { outline: none; } tbody a:focus-visible::after { outline: 3px solid var(--blue); }
+  tbody a:focus-visible :global(svg) { opacity: 1; transform: none; }
+  .more { margin-top: var(--s-4); }
+  @media (max-width: 720px) {
+    .head { grid-template-columns: 1fr; }
+    table { margin-top: var(--s-4); display: block; } thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; } tbody { display: block; border-top: 2px solid var(--ink); }
+    tbody tr { display: grid; grid-template-columns: 1fr auto; padding: 0.95rem 0 0.85rem; border-bottom: 1px solid var(--line); }
+    tbody th, td { width: auto; padding: 0; border: 0; } td { font-size: 1rem; }
+    td:nth-of-type(1) { grid-row: 2; } .when { grid-area: 1 / 2; } td:last-child { grid-area: 2 / 2; }
+    tbody a :global(svg) { opacity: 1; transform: none; width: 18px; }
+  }
+</style>

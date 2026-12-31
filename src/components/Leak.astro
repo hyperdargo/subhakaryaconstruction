@@ -1,0 +1,89 @@
+---
+import type { HomeText } from '../data/home';
+import { site } from '../data/site';
+import { whatsappUrl } from '../scripts/enquiry';
+import Icon from './Icon.astro';
+interface Props { t: HomeText['leak']; }
+const { t } = Astro.props;
+---
+<section class="band wrap" id="leak" aria-labelledby="leak-h">
+  <div class="head"><h2 id="leak-h">{t.title}</h2><p class="lead">{t.lead}</p></div>
+  <div class="tool">
+    <fieldset class="spots">
+      <legend class="sr">{t.legend}</legend>
+      {t.spots.map((s, i) => (
+        <label><input type="radio" name="spot" value={s.id} checked={i === 0} /><span>{s.t}</span></label>
+      ))}
+    </fieldset>
+    <svg class="cut" viewBox="0 0 640 600" aria-hidden="true">
+      <path class="soil" d="M0 486h110v54h420v-54h110v114H0z" />
+      <g class="wall"><path d="M110 126h20v360h-20zM510 126h20v360h-20zM96 146h448v18H96zM110 306h420v18H110zM110 468h420v18H110zM318 164h12v142h-12zM96 104h16v42H96zM528 104h16v42h-16zM100 486h40v54h-40zM500 486h40v54h-40z" /></g>
+      <g class="gap"><path d="M110 206h20v54h-20zM110 370h20v54h-20z" /></g>
+      <g class="fit">
+        <path d="M330 137h198v9H330z" class="tile" /><path d="M352 137v9M374 137v9M396 137v9M418 137v9M440 137v9M462 137v9M484 137v9M506 137v9" />
+        <path d="M352 306v-10h70v10M364 296v-24h46v24M440 306v-26q0-8 8-8h38v34M356 180v36M346 216h20" />
+        <path d="M158 306v-34h64v34M158 288h64M176 468v-46h86v46M176 446h86M410 468v-70h44v70" />
+      </g>
+      <g class="water roof"><path pathLength="1" d="M146 142q44-10 92 0" /><path pathLength="1" d="M204 144l-6 10 10 8-4 12" /><ellipse cx="206" cy="172" rx="44" ry="7" /><path pathLength="1" d="M206 184v26M190 182v12M222 182v16" /></g>
+      <g class="water tiles"><path pathLength="1" d="M440 118v24l-4 13h-66v14" /><ellipse cx="370" cy="172" rx="30" ry="7" /><path pathLength="1" d="M370 184v24M356 182v10M384 182v14" /></g>
+      <g class="water bath"><path pathLength="1" d="M356 222v80l10 14h60v14" /><ellipse cx="426" cy="332" rx="46" ry="7" /><path pathLength="1" d="M426 344v26M408 342v12M444 342v16" /></g>
+      <g class="water wall-in"><path pathLength="1" d="M40 164l40 34M34 204l46 38M40 250l44 36" /><path pathLength="1" d="M92 262h28l14 8" /><ellipse cx="137" cy="282" rx="8" ry="24" /></g>
+      <g class="water base"><path pathLength="1" d="M590 560l-50-26M592 526l-56-12M520 536v-76" /><ellipse cx="504" cy="442" rx="9" ry="30" /><path pathLength="1" d="M482 536v-20M456 536v-20M430 536v-20" /></g>
+    </svg>
+    <div class="answers">
+      {t.spots.map((s) => (
+        <div class={`answer a-${s.id}`}>
+          <h3>{t.likely}</h3><p>{s.cause}</p>
+          <h3>{t.fix}</h3><p>{s.fix}</p>
+          <a class="btn btn-blue" rel="noopener" target="_blank" href={whatsappUrl(site.phoneIntl, `Namaste Subhakarya Construction,\nI can see damp here: ${s.t}.\nI would like a site inspection.\n\nMy area: `)}><Icon name="whatsapp" />{t.cta}</a>
+        </div>
+      ))}
+      <p class="note small">{t.note}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .head { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-3) var(--s-5); align-items: end; }
+  .tool { margin-top: var(--s-5); display: grid; grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 1.35fr) minmax(17rem, 1fr); gap: var(--s-4); align-items: start; }
+  .spots { border-top: 2px solid var(--ink); }
+  label { position: relative; display: block; cursor: pointer; border-bottom: 1px solid var(--line); }
+  label span { display: flex; align-items: center; min-height: 4rem; padding: 0.85rem 0 0.7rem; font-size: 1.2rem; font-weight: 600; line-height: 1.25; transition: padding-left 260ms var(--ease), color 160ms, background-color 160ms; }
+  label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label input:checked + span { background: var(--blue); color: #fff; padding-left: 1.1rem; }
+  label input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 3px; }
+  @media (hover: hover) { label:hover input:not(:checked) + span { color: var(--blue); padding-left: 0.5rem; } }
+
+  .cut { width: 100%; height: auto; }
+  .soil { fill: var(--plaster); }
+  .wall { fill: var(--ink); }
+  .gap { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+  .fit { fill: none; stroke: var(--ink-soft); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .tile { fill: #f3b3b6; stroke: var(--red); }
+  .water { fill: none; stroke: #1d5cff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 160ms; }
+  .water ellipse { fill: #1d5cff; stroke: none; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.2); }
+  .water path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+  .answer { display: none; }
+  .answer h3 { font-size: 1.0625rem; color: var(--red); letter-spacing: 0; font-stretch: 100%; }
+  .answer h3 + p { margin-top: 0.35rem; font-size: 1.15rem; line-height: 1.45; }
+  :global(:lang(ne)) .answer h3 + p { line-height: 1.65; }
+  .answer p + h3 { margin-top: var(--s-3); }
+  .answer .btn { margin-top: var(--s-3); }
+  .note { margin-top: var(--s-3); color: var(--ink-soft); }
+
+  .tool:has([value='roof']:checked) :is(.roof, .a-roof),
+  .tool:has([value='tiles']:checked) :is(.tiles, .a-tiles),
+  .tool:has([value='bath']:checked) :is(.bath, .a-bath),
+  .tool:has([value='wall']:checked) :is(.wall-in, .a-wall),
+  .tool:has([value='base']:checked) :is(.base, .a-base) { opacity: 1; display: block; }
+
+  .tool:has([value='roof']:checked) .roof path, .tool:has([value='tiles']:checked) .tiles path, .tool:has([value='bath']:checked) .bath path,
+  .tool:has([value='wall']:checked) .wall-in path, .tool:has([value='base']:checked) .base path { stroke-dashoffset: 0; transition: stroke-dashoffset 900ms var(--ease); }
+  .tool:has([value='roof']:checked) .roof ellipse, .tool:has([value='tiles']:checked) .tiles ellipse, .tool:has([value='bath']:checked) .bath ellipse,
+  .tool:has([value='wall']:checked) .wall-in ellipse, .tool:has([value='base']:checked) .base ellipse { opacity: 0.55; transform: none; transition: transform 700ms 420ms var(--ease), opacity 300ms 420ms; }
+  .water path:last-child:not(:only-child) { transition-delay: 640ms !important; }
+
+  @supports not selector(:has(*)) { .answer { display: block; margin-bottom: var(--s-4); } }
+  @media (max-width: 1100px) { .tool { grid-template-columns: 1fr 1.1fr; } .spots { grid-row: 1; } .answers { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .head, .tool { grid-template-columns: 1fr; } .tool { margin-top: var(--s-4); gap: var(--s-3); } .cut { max-width: 26rem; margin-inline: auto; } .spots { grid-row: auto; } label span { min-height: 3.25rem; font-size: 1.1rem; } .answer .btn { width: 100%; } }
+</style>

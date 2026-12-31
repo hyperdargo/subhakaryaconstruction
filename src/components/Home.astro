@@ -1,0 +1,42 @@
+---
+import { home, type Lang } from '../data/home';
+import { faqSchema } from '../scripts/schema';
+import Layout from '../layouts/Layout.astro';
+import Build from './Build.astro';
+import ContactForm from './ContactForm.astro';
+import Faq from './Faq.astro';
+import Leak from './Leak.astro';
+import Process from './Process.astro';
+import Register from './Register.astro';
+import ServiceList from './ServiceList.astro';
+import Tiles from './Tiles.astro';
+import Terrace from './Terrace.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang];
+---
+<Layout title={t.meta.title} description={t.meta.description} lang={lang} hero alternates schema={[faqSchema(t.faq.items)]}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/house-mobile.webp" media="(max-width: 560px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/house-tablet.webp" media="(min-width: 561px) and (max-width: 820px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/house.webp" media="(min-width: 821px)" fetchpriority="high" />
+  </Fragment>
+  <Build t={t} />
+  <Leak t={t.leak} />
+  <Terrace t={t.terrace} />
+  <Register t={t.register} lang={lang} />
+  <section class="services" aria-labelledby="svc-h">
+    <div class="wrap band">
+      <h2 id="svc-h">{t.services.title}</h2>
+      <Tiles lang={lang} />
+      <div class="index"><ServiceList lang={lang} compact /></div>
+    </div>
+  </section>
+  <Process t={t} lang={lang} />
+  <Faq title={t.faq.title} items={t.faq.items} />
+  <ContactForm t={t.contact} lang={lang} />
+</Layout>
+<style>
+  .services { background: var(--plaster); }
+  .index { margin-top: var(--s-5); }
+</style>

@@ -1,0 +1,82 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+interface Props { lang: 'en' | 'ne'; hero: boolean }
+const { lang, hero } = Astro.props;
+const ne = lang === 'ne';
+const links = [
+  { href: '/services/', en: 'Services', ne: 'सेवाहरू' },
+  { href: '/work/', en: 'Work', ne: 'हाम्रो काम' },
+  { href: '/about/', en: 'About', ne: 'हाम्रोबारे' },
+  { href: '/faq/', en: 'FAQ', ne: 'प्रश्नहरू' },
+  { href: '/contact/', en: 'Contact', ne: 'सम्पर्क' },
+];
+const path = Astro.url.pathname;
+---
+<header class:list={['top', { over: hero, home: hero }]} data-top>
+  <div class="wrap row">
+    <a class="brand" href={ne ? '/ne/' : '/'} aria-label={`${site.name}, home`}><Logo height={46} /></a>
+    <nav class="links" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{ne ? l.ne : l.en}</a>)}
+      <a href={ne ? '/' : '/ne/'} lang={ne ? 'en' : 'ne'} hreflang={ne ? 'en' : 'ne'}>{ne ? 'English' : 'नेपाली'}</a>
+    </nav>
+    <a class="call" href={`tel:${site.phoneIntl}`}><Icon name="phone" size={18} /><span>{site.phoneDisplay}</span></a>
+    <button class="burger" type="button" popovertarget="menu" aria-label={ne ? 'मेनु खोल्नुहोस्' : 'Open menu'}><Icon name="menu" size={26} /></button>
+  </div>
+</header>
+<div id="menu" class="menu dark" popover>
+  <div class="wrap">
+    <button class="burger" type="button" popovertarget="menu" popovertargetaction="hide" aria-label={ne ? 'मेनु बन्द गर्नुहोस्' : 'Close menu'}><Icon name="close" size={26} /></button>
+    <nav aria-label="Menu">
+      <a href={ne ? '/ne/' : '/'}>{ne ? 'गृहपृष्ठ' : 'Home'}</a>
+      {links.map((l) => <a href={l.href}>{ne ? l.ne : l.en}</a>)}
+      <a href={ne ? '/' : '/ne/'} lang={ne ? 'en' : 'ne'}>{ne ? 'English' : 'नेपाली'}</a>
+    </nav>
+  </div>
+</div>
+<style>
+  .top { position: fixed; inset: 0 0 auto; z-index: 40; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--line); transition: transform 320ms var(--ease), background-color 200ms, color 200ms; }
+  .top.over { background: transparent; color: #fff; border-color: transparent; --logo-a: #fff; --logo-b: #fff; }
+  :global(html:not(.live)) .top.over { background: var(--night); }
+  .top.home:not(.ready) { position: absolute; }
+  .top:global(.away) { transform: translateY(-101%); }
+  .top:focus-within { transform: none; }
+  .row { display: flex; align-items: center; gap: 2rem; height: 5rem; }
+  .brand { margin-right: auto; display: flex; align-items: center; min-height: 2.75rem; }
+  .links { display: flex; gap: 0.25rem; }
+  .links a { display: flex; align-items: center; min-height: 2.75rem; padding: 0.15rem 0.85rem 0; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .links a[aria-current] { box-shadow: inset 0 -3px 0 var(--red); }
+  .call { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.1rem 1.1rem 0; border: 2px solid currentColor; border-radius: var(--radius); font-weight: 650; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  @media (hover: hover) { .links a:hover { text-decoration: underline; text-decoration-thickness: 2px; } .call:hover { background: var(--blue); border-color: var(--blue); color: #fff; } }
+  .burger { display: none; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; background: none; cursor: pointer; margin-right: -0.6rem; }
+  .menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: var(--blue); color: #fff; }
+  .menu .burger { display: grid; margin: 1.05rem -0.6rem 0 auto; }
+  .menu nav { display: grid; margin-top: 1.5rem; }
+  .menu nav a { padding: 0.7rem 0 0.55rem; font-size: 2.1rem; font-weight: 700; line-height: 1.25; text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 0.22); }
+  @media (max-width: 1060px) { .row { gap: 1rem; } .links a { padding-inline: 0.6rem; } }
+  @media (max-width: 960px) { .links, .call { display: none; } .burger { display: grid; } .row { height: 4.25rem; } }
+  /* Browsers without popover: no overlay menu, a plain row of links instead. */
+  @supports not selector(:popover-open) {
+    .menu, .burger { display: none; }
+    @media (max-width: 960px) { .row { height: auto; flex-wrap: wrap; gap: 0; padding-block: 0.6rem; } .links { display: flex; width: 100%; overflow-x: auto; margin-left: -0.85rem; } }
+  }
+</style>
+<script>
+  const top = document.querySelector<HTMLElement>('[data-top]');
+  if (top) {
+    const hero = document.querySelector('[data-hero]');
+    top.classList.add('ready');
+    let last = window.scrollY;
+    const sync = () => {
+      const y = window.scrollY;
+      if (hero) top.classList.toggle('over', hero.getBoundingClientRect().bottom > 80);
+      if (Math.abs(y - last) > 6) {
+        top.classList.toggle('away', y > last && y > 240);
+        last = y;
+      }
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    sync();
+  }
+</script>

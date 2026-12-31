@@ -1,0 +1,12 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import Faq from '../components/Faq.astro';
+import Layout from '../layouts/Layout.astro';
+import { home } from '../data/home';
+---
+<Layout title="Contact Subhakarya Construction – Free Site Visit, Kathmandu" description="Book a free site inspection in Kathmandu Valley. Call or WhatsApp 981-3253810, or email subhakaryaconstruction@gmail.com. Office in New Baneshwor, Kathmandu." crumbs={[{ name: 'Contact', path: '/contact/' }]}>
+  <div class="gap"></div>
+  <ContactForm t={home.en.contact} lang="en" heading="h1" />
+  <Faq title={home.en.faq.title} items={home.en.faq.items} />
+</Layout>
+<style>.gap { height: var(--s-3); }</style>

@@ -1,0 +1,2 @@
+{ "id": "/crm/track/", "name": "Subhakarya trips", "short_name": "My trips", "description": "Staff app for recording the trip to a site.", "start_url": "/crm/track/", "scope": "/crm/", "display": "standalone", "background_color": "#081044", "theme_color": "#081044",
+  "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "/crm/assets/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }] }

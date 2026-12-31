@@ -1,0 +1,55 @@
+---
+import ContactForm from '../../components/ContactForm.astro';
+import Icon from '../../components/Icon.astro';
+import PageHead from '../../components/PageHead.astro';
+import Photo from '../../components/Photo.astro';
+import Layout from '../../layouts/Layout.astro';
+import { home } from '../../data/home';
+import { services, type Service } from '../../data/services';
+import { site } from '../../data/site';
+import { whatsappUrl } from '../../scripts/enquiry';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const path = `/services/${s.slug}/`;
+const others = services.filter((o) => o.slug !== s.slug);
+const schema = { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.description, serviceType: s.name, url: `${site.url}${path}`, provider: { '@id': `${site.url}/#business` }, areaServed: { '@type': 'AdministrativeArea', name: 'Kathmandu Valley' } };
+---
+<Layout title={s.title} description={s.description} crumbs={[{ name: 'Services', path: '/services/' }, { name: s.name, path }]} schema={[schema]}>
+  <PageHead title={s.name} lead={s.intro}>
+    <div class="acts" data-has-cta>
+      <a class="btn" href={whatsappUrl(site.phoneIntl, `Namaste Subhakarya Construction,\n${s.ask}\n\nMy area: `)} target="_blank" rel="noopener"><Icon name="whatsapp" />Ask on WhatsApp</a>
+      <a class="btn btn-line" href={`tel:${site.phoneIntl}`}><Icon name="phone" />Call {site.phoneDisplay}</a>
+    </div>
+  </PageHead>
+  <div class:list={['wrap', 'body', { plain: !s.image }]}>
+    <aside>
+      {s.image && <figure><div class="sweep"><Photo name={s.image} alt={s.alt} sizes="(max-width: 900px) 100vw, 40vw" eager /></div><figcaption class="small">{s.caption}</figcaption></figure>}
+      <h2>What is included</h2>
+      <ul>{s.includes.map((i) => <li>{i}</li>)}</ul>
+    </aside>
+    <div class="text">{s.sections.map((x) => <section><h2>{x.h}</h2><p>{x.p}</p></section>)}</div>
+  </div>
+  <nav class="others" aria-label="Other services"><div class="wrap"><h2>Other services</h2><ul>{others.map((o) => <li><a class="more" href={`/services/${o.slug}/`}>{o.name}</a></li>)}</ul></div></nav>
+  <ContactForm t={home.en.contact} lang="en" />
+</Layout>
+<style>
+  .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--s-4); }
+  .btn-line:hover { background: var(--plaster); }
+  .body { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--s-4) clamp(2.5rem, 7vw, 8rem); padding-bottom: var(--s-6); align-items: start; }
+  figure { margin-bottom: var(--s-4); }
+  .sweep { overflow: hidden; border-radius: var(--round); }
+  figure :global(img) { width: 100%; max-height: 38rem; object-fit: cover; }
+  figcaption { margin-top: 0.6rem; color: var(--ink-soft); }
+  aside h2, .others h2 { font-size: var(--t-sub); }
+  aside ul { margin-top: var(--s-2); border-top: 2px solid var(--ink); }
+  aside li { padding: 0.8rem 0 0.6rem; border-bottom: 1px solid var(--line); font-size: 1.125rem; }
+  .text { display: grid; gap: var(--s-5); }
+  .text h2 { font-size: clamp(1.7rem, 1.35rem + 1.4vw, 2.6rem); max-width: 22ch; line-height: 1.05; }
+  .text p { margin-top: var(--s-2); font-size: 1.2rem; max-width: 56ch; color: var(--ink-soft); }
+  .others { background: var(--plaster); padding-block: var(--s-5); }
+  .others ul { display: flex; flex-wrap: wrap; gap: 0.75rem 2.25rem; margin-top: var(--s-2); }
+  @media (max-width: 900px) { .body { grid-template-columns: 1fr; } .text { grid-row: 2; } .body:not(.plain) .text { grid-row: auto; } .text { gap: var(--s-4); } .acts .btn { flex: 1 1 15rem; } }
+</style>

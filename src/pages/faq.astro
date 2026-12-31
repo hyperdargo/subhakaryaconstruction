@@ -1,0 +1,18 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import Faq from '../components/Faq.astro';
+import PageHead from '../components/PageHead.astro';
+import { faqGroups } from '../data/faq';
+import { home } from '../data/home';
+import Layout from '../layouts/Layout.astro';
+import { faqSchema } from '../scripts/schema';
+---
+<Layout title="Common Questions on Cost, Leaks & Work – Subhakarya" description="Is the visit free? What will it cost? Do terrace tiles have to come off? Answers from Subhakarya Construction in Kathmandu about visits, leaks and contracts." crumbs={[{ name: 'FAQ', path: '/faq/' }]} schema={[faqSchema(faqGroups.flatMap((g) => g.items))]}>
+  <PageHead title="Questions we get asked" lead="If yours is not here, call us or send it with the form below." />
+  <div class="groups">{faqGroups.map((g) => <Faq id={g.id} title={g.title} items={g.items} />)}</div>
+  <ContactForm t={home.en.contact} lang="en" />
+</Layout>
+<style>
+  .groups { padding-bottom: var(--s-6); }
+  .groups :global(.band) { padding-block: 0 var(--s-5); }
+</style>

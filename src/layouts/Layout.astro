@@ -1,0 +1,86 @@
+---
+import '../styles/base.css';
+import latin from '../assets/fonts/anek-latin.woff2?url';
+import deva from '../assets/fonts/anek-devanagari.woff2?url';
+import { site } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Crumb { name: string; path: string }
+interface Props {
+  title: string; description: string; lang?: 'en' | 'ne'; hero?: boolean; noindex?: boolean;
+  crumbs?: readonly Crumb[]; schema?: readonly object[]; alternates?: boolean;
+}
+const { title, description, lang = 'en', hero = false, noindex = false, crumbs = [], schema = [], alternates = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = `${site.url}/share.jpg`;
+
+const business = {
+  '@context': 'https://schema.org', '@type': 'GeneralContractor', '@id': `${site.url}/#business`,
+  name: site.name, alternateName: site.nameNe, url: site.url, image, logo: `${site.url}/icon-512.png`,
+  telephone: [site.phoneIntl, site.phone2Intl], email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: site.area, addressLocality: site.city, addressRegion: 'Bagmati', addressCountry: 'NP' },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Kathmandu Valley' },
+  sameAs: Object.values(site.social),
+};
+const breadcrumb = crumbs.length ? [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, site.url).href })),
+}] : [];
+const ld = [business, ...breadcrumb, ...schema].map((s) => JSON.stringify(s).replace(/</g, '\\u003c'));
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {alternates && <><link rel="alternate" hreflang="en" href={`${site.url}/`} /><link rel="alternate" hreflang="ne" href={`${site.url}/ne/`} /><link rel="alternate" hreflang="x-default" href={`${site.url}/`} /></>}
+    <meta name="theme-color" content={hero ? '#081044' : '#fafbff'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={lang === 'ne' ? deva : latin} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Subhakarya Construction, Kathmandu: a two-storey house at dusk" />
+    <meta property="og:locale" content={lang === 'ne' ? 'ne_NP' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    {hero && <script is:inline src="/boot.js"></script>}
+    <slot name="head" />
+    {ld.map((json) => <script is:inline type="application/ld+json" set:html={json} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'ne' ? 'मुख्य सामग्रीमा जानुहोस्' : 'Skip to content'}</a>
+    <Header lang={lang} hero={hero} />
+    <main id="main" tabindex="-1">
+      {crumbs.length > 0 && (
+        <nav class="crumbs wrap small" aria-label="Breadcrumb">
+          <ol><li><a href="/">Home</a></li>{crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol>
+        </nav>
+      )}
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
+<style>
+  main:focus { outline: none; }
+  .crumbs { padding-top: 7.5rem; }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0 0.5rem; color: var(--ink-soft); }
+  .crumbs li + li::before { content: '/'; margin-right: 0.5rem; color: var(--line); }
+  .crumbs li { padding-block: 0.4rem; } .crumbs a { padding-block: 0.4rem; }
+</style>

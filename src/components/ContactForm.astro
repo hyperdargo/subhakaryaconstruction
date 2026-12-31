@@ -1,0 +1,145 @@
+---
+import { home, type HomeText, type Lang } from '../data/home';
+import { site } from '../data/site';
+interface Props { t: HomeText['contact']; lang: Lang; heading?: 'h1' | 'h2' }
+const { t, lang, heading: H = 'h2' } = Astro.props;
+const wa = `https://wa.me/${site.phoneIntl.replace('+', '')}`;
+const workEn = home.en.contact.workOptions;
+---
+<section class="contact dark" id="contact" aria-labelledby="contact-h" data-has-cta>
+  <div class="wrap grid">
+    <div>
+      <H id="contact-h">{t.title}</H>
+      <p class="lead">{t.lead}</p>
+      <p class="or">{t.or}</p>
+      <a class="big" href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a>
+      <a class="big second" href={`tel:${site.phone2Intl}`}>{site.phone2Display}</a>
+      <p class="meta"><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={site.directions} target="_blank" rel="noopener">{lang === 'ne' ? site.areaNe : `${site.area}, ${site.city}`}</a></p>
+    </div>
+    <noscript><a class="btn btn-white" href={wa}>WhatsApp</a></noscript>
+    <form action={wa} method="get" novalidate data-enquiry data-phone={site.phoneIntl}>
+      <div class="field"><label for="f-name">{t.name}</label><input id="f-name" data-f="name" autocomplete="name" maxlength="80" /><p class="err" id="e-name" data-e="name" hidden>{t.err.name}</p></div>
+      <div class="field"><label for="f-phone">{t.phone}</label><input id="f-phone" data-f="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" /><p class="err" id="e-phone" data-e="phone" hidden>{t.err.phone}</p></div>
+      <div class="field"><label for="f-mail">{t.mail} <span>({t.optional})</span></label><input id="f-mail" data-f="email" type="email" autocomplete="email" maxlength="120" /><p class="err" id="e-mail" data-e="email" hidden>{t.err.mail}</p></div>
+      <div class="field"><label for="f-area">{t.area}</label><input id="f-area" data-f="area" autocomplete="address-level3" maxlength="80" aria-describedby="h-area" data-hint="h-area" /><p class="hint" id="h-area">{t.areaHint}</p><p class="err" id="e-area" data-e="area" hidden>{t.err.area}</p></div>
+      <div class="field wide"><label for="f-work">{t.work}</label><select id="f-work" data-f="work">{t.workOptions.map((o, i) => <option value={workEn[i]}>{o}</option>)}</select></div>
+      <div class="field wide"><label for="f-msg">{t.message} <span>({t.optional})</span></label><textarea id="f-msg" data-f="message" name="text" rows="3" maxlength="800"></textarea></div>
+      <div class="field wide check"><input id="f-ok" type="checkbox" data-consent /><label for="f-ok">{t.consent} <a href="/privacy/">{t.privacy}</a></label><p class="err" id="e-ok" data-e="consent" hidden>{t.err.consent}</p></div>
+      <div class="trap" aria-hidden="true"><label for="f-site">Website</label><input id="f-site" data-trap tabindex="-1" autocomplete="off" /></div>
+      <div class="wide acts"><button class="btn btn-white" type="submit" data-send data-busy={t.sending}>{t.submit}</button><button class="alt" type="button" data-wa>{t.whatsapp}</button></div>
+      <p class="wide err" role="alert" data-failed data-text={t.failed}></p>
+    </form>
+    <div class="sent" tabindex="-1" data-sent hidden><h3>{t.sent}</h3><p>{t.sentText}</p></div>
+  </div>
+</section>
+<style>
+  .contact { background: var(--blue); padding-block: var(--s-6); }
+  .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--s-5) clamp(2.5rem, 7vw, 8rem); }
+  .lead { margin-top: var(--s-3); }
+  .or { margin-top: var(--s-5); color: var(--on-dark-soft); }
+  .big { display: inline-block; font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.7rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .second { display: block; width: fit-content; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); }
+  .big:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  .meta { margin-top: var(--s-2); line-height: 2; overflow-wrap: anywhere; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.5rem; align-content: start; }
+  @media (scripting: none) { form { display: none; } }
+  .wide { grid-column: 1 / -1; }
+  .field > label:not(.check label) { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+  label span { font-weight: 400; color: var(--on-dark-soft); }
+  input:not([type='checkbox']), select, textarea { width: 100%; min-height: 3.25rem; padding: 0.75rem 0.9rem 0.6rem; border: 2px solid transparent; border-radius: var(--radius); background: #fff; color: var(--ink); font-size: 1.0625rem; }
+  textarea { resize: vertical; }
+  [aria-invalid='true']:not([type='checkbox']) { border-color: #ff8d92; }
+  .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hint { margin-top: 0.35rem; font-size: var(--t-small); color: var(--on-dark-soft); }
+  .err { margin-top: 0.4rem; font-weight: 600; font-size: var(--t-small); padding-left: 0.7rem; border-left: 4px solid #ff8d92; }
+  .err[hidden], .err:empty { display: none; }
+  .sent { align-self: start; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--round); background: #fff; color: var(--ink); }
+  .sent h3 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); line-height: 1.2; }
+  .sent p { margin-top: 0.75rem; }
+  .sent[hidden], form[hidden] { display: none; }
+  [data-send]:disabled { opacity: 0.7; cursor: progress; }
+  .check { display: grid; grid-template-columns: auto 1fr; gap: 0 0.8rem; align-items: start; }
+  .check input { width: 1.6rem; height: 1.6rem; margin: 0; accent-color: var(--red); }
+  .check label { padding-block: 0.1rem; }
+  .check .err { grid-column: 1 / -1; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+  .alt { min-height: 2.75rem; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .or { margin-top: var(--s-3); } }
+  @media (max-width: 560px) { form { grid-template-columns: 1fr; } .acts .btn { width: 100%; } }
+</style>
+<script>
+  import { sendToOffice } from '../scripts/office';
+  import { cleanEnquiry, composeMessage, validateEnquiry, whatsappUrl, type Enquiry } from '../scripts/enquiry';
+
+  document.querySelectorAll<HTMLFormElement>('[data-enquiry]').forEach((form) => {
+    const field = (k: string) => form.querySelector<HTMLInputElement>(`[data-f="${k}"]`);
+    const consent = form.querySelector<HTMLInputElement>('[data-consent]');
+    const error = (k: string, on: boolean, input: HTMLElement | null): void => {
+      const e = form.querySelector<HTMLElement>(`[data-e="${k}"]`);
+      if (e) e.hidden = !on;
+      if (on) input?.setAttribute('aria-invalid', 'true');
+      else input?.removeAttribute('aria-invalid');
+      const about = [input?.dataset.hint, on ? e?.id : ''].filter(Boolean).join(' ');
+      if (about) input?.setAttribute('aria-describedby', about);
+      else input?.removeAttribute('aria-describedby');
+    };
+    const value = (k: keyof Enquiry): string => field(k)?.value ?? '';
+    const trap = (): string => form.querySelector<HTMLInputElement>('[data-trap]')?.value ?? '';
+
+    const read = (): Enquiry | null => {
+      const enquiry = cleanEnquiry({ name: value('name'), phone: value('phone'), email: value('email'), area: value('area'), work: value('work'), message: value('message') });
+      const errors = validateEnquiry(enquiry);
+      (['name', 'phone', 'email', 'area'] as const).forEach((k) => error(k, Boolean(errors[k]), field(k)));
+      error('consent', !consent?.checked, consent);
+      const first = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+      if (first) { first.focus(); return null; }
+      return enquiry;
+    };
+
+    // Clear a message as soon as the visitor starts fixing it.
+    form.addEventListener('input', (ev) => {
+      const el = ev.target as HTMLElement;
+      const key = el.dataset.f ?? (el === consent ? 'consent' : '');
+      if (key && el.hasAttribute('aria-invalid')) error(key, false, el);
+    });
+
+    const button = form.querySelector<HTMLButtonElement>('[data-send]');
+    const failed = form.querySelector<HTMLElement>('[data-failed]');
+    const label = button?.textContent ?? '';
+    const setBusy = (on: boolean): void => {
+      if (!button) return;
+      button.disabled = on;
+      button.textContent = on ? button.dataset.busy ?? label : label;
+    };
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (button?.disabled) return;
+      const enquiry = read();
+      if (!enquiry) return;
+      if (failed) failed.textContent = '';
+      setBusy(true);
+      const ok = await sendToOffice(enquiry, trap());
+      setBusy(false);
+      if (!ok) { if (failed) failed.textContent = failed.dataset.text ?? ''; return; }
+      const sent = form.parentElement?.querySelector<HTMLElement>('[data-sent]');
+      form.reset();
+      form.hidden = true;
+      if (sent) { sent.hidden = false; sent.focus(); }
+    });
+
+    // WhatsApp stays as a second way. The office still gets a copy.
+    form.querySelector('[data-wa]')?.addEventListener('click', () => {
+      const enquiry = read();
+      if (!enquiry) return;
+      void sendToOffice(enquiry, trap());
+      const url = whatsappUrl(form.dataset.phone ?? '', composeMessage(enquiry));
+      const tab = window.open(url, '_blank');
+      if (tab) { tab.opener = null; window.location.assign('/thank-you/'); } else window.location.assign(url);
+    });
+
+    const wanted = new URLSearchParams(window.location.search).get('work');
+    const select = form.querySelector<HTMLSelectElement>('select');
+    if (wanted && select && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+  });
+</script>

@@ -1,0 +1,86 @@
+---
+import { site } from '../data/site';
+import { services } from '../data/services';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+interface Props { lang: 'en' | 'ne' }
+const ne = Astro.props.lang === 'ne';
+const wa = `https://wa.me/${site.phoneIntl.replace('+', '')}`;
+const year = new Date().getFullYear();
+---
+<footer class="dark">
+  <div class="wrap grid">
+    <div class="who">
+      <Logo height={64} />
+      <p class="tag" lang="ne">सपना तपाईंको, कार्य हाम्रो।</p>
+      <address>
+        {ne ? site.areaNe : `${site.area}, ${site.city}, Nepal`}<br />
+        <a href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a><br />
+        <a href={`tel:${site.phone2Intl}`}>{site.phone2Display}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+    </div>
+    <nav aria-label={ne ? 'सेवाहरू' : 'Services'}>
+      <h2>{ne ? 'सेवाहरू' : 'Services'}</h2>
+      <ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{ne ? s.nameNe : s.name}</a></li>)}</ul>
+    </nav>
+    <nav aria-label={ne ? 'कम्पनी' : 'Company'}>
+      <h2>{ne ? 'कम्पनी' : 'Company'}</h2>
+      <ul>
+        <li><a href="/work/">{ne ? 'हाम्रो काम' : 'Work'}</a></li>
+        <li><a href="/about/">{ne ? 'हाम्रोबारे' : 'About'}</a></li>
+        <li><a href="/faq/">{ne ? 'धेरै सोधिने प्रश्न' : 'FAQ'}</a></li>
+        <li><a href="/contact/">{ne ? 'सम्पर्क' : 'Contact'}</a></li>
+        <li><a href="/privacy/">{ne ? 'गोपनीयता नीति' : 'Privacy policy'}</a></li>
+        <li><a href="/terms/">{ne ? 'सर्तहरू' : 'Terms'}</a></li>
+        <li><a href="/crm/" rel="nofollow">{ne ? 'कर्मचारी लगइन' : 'Staff login'}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={ne ? 'सामाजिक सञ्जाल' : 'Social media'}>
+      <h2>{ne ? 'साइटका भिडियो' : 'See us on site'}</h2>
+      <ul>{Object.entries(site.social).map(([n, u]) => <li><a href={u} rel="noopener" target="_blank">{n}<span class="sr"> (opens in a new tab)</span></a></li>)}</ul>
+    </nav>
+  </div>
+  <div class="wrap base small">
+    <p>© {year} {site.name}</p>
+    <p><Fragment set:html={`<!--t:legal-->${[site.registrationNo && `Reg. ${site.registrationNo}`, site.panNo && `PAN ${site.panNo}`].filter(Boolean).join(" · ")}<!--/t-->`} /></p>
+    <p><Fragment set:html={`<!--t:complaint-->${site.complaintContact && `Complaints: ${site.complaintContact}`}<!--/t-->`} /></p>
+  </div>
+</footer>
+<div class="dock dark" data-dock>
+  <a href={`tel:${site.phoneIntl}`}><Icon name="phone" />{ne ? 'फोन' : 'Call'}</a>
+  <a href={wa} rel="noopener"><Icon name="whatsapp" />WhatsApp</a>
+</div>
+<style>
+  footer { background: var(--night); padding-block: var(--s-5) var(--s-4); --logo-a: #fff; --logo-b: #fff; }
+  .grid { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: var(--s-4); }
+  .tag { margin-top: var(--s-3); font-size: 1.35rem; font-weight: 600; }
+  address { margin-top: var(--s-2); font-style: normal; color: var(--on-dark-soft); line-height: 1.95; }
+  h2 { font-size: 1.0625rem; font-stretch: 100%; letter-spacing: 0; line-height: 1.4; margin-bottom: 0.6rem; }
+  li a, address a { display: inline-block; padding-block: 0.28rem; color: var(--on-dark-soft); text-decoration: none; }
+  li a:hover, address a:hover { color: #fff; text-decoration: underline; }
+  .base p:empty { display: none; }
+  .base { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; color: var(--on-dark-soft); }
+  .dock { display: none; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } .who { grid-column: 1 / -1; } }
+  @media (max-width: 720px) {
+    footer { padding-bottom: calc(var(--s-4) + 4.5rem); }
+    .dock { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: 1fr 1.4fr; background: var(--night); padding-bottom: env(safe-area-inset-bottom); transition: transform 300ms var(--ease); }
+    .dock a { display: flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.75rem; font-weight: 650; text-decoration: none; }
+    .dock a:last-child { background: var(--red); }
+    .dock:global(.away) { transform: translateY(100%); visibility: hidden; }
+  }
+</style>
+<script>
+  // The dock steps aside while its own buttons (or the form) are already on screen.
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const zones = document.querySelectorAll('[data-has-cta]');
+  if (dock && zones.length) {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      dock.classList.toggle('away', seen.size > 0);
+    });
+    zones.forEach((z) => io.observe(z));
+  }
+</script>

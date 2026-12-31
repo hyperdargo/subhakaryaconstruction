@@ -1,0 +1,13 @@
+---
+interface Props { height?: number }
+const { height = 44 } = Astro.props;
+---
+<span class="logo" style={`--h:${height}px`}>
+  <svg class="m" viewBox="0 0 1440 1590" aria-hidden="true"><use href="/logo.svg#mark" /></svg>
+  <svg class="w" viewBox="0 0 4330 830" aria-hidden="true"><use href="/logo.svg#word" /></svg>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: calc(var(--h) * 0.24); }
+  .m { height: var(--h); width: calc(var(--h) * 0.9057); }
+  .w { height: calc(var(--h) * 0.66); width: calc(var(--h) * 3.443); }
+</style>

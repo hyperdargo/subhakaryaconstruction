@@ -1,0 +1,18 @@
+---
+import Text from '../layouts/Text.astro';
+import { site } from '../data/site';
+---
+<Text title="Terms of Use – Subhakarya Construction, Kathmandu" description="Terms for using the Subhakarya Construction website, including how enquiries, site visits, estimates, contracts, photographs and complaints are handled." heading="Terms" lead="These cover the website. Your project is covered by its own written contract." path="/terms/">
+  <h2>Information on this site</h2>
+  <p>The advice here is general. The leak finder suggests where to look first. It is not a survey, and it does not replace an inspection of your building.</p>
+  <h2>Site visits and estimates</h2>
+  <p>Inspection and consultation are free, and booking one does not commit you to anything. An estimate becomes binding only when both sides sign a contract.</p>
+  <h2>Contracts and payment</h2>
+  <p>Scope, materials, timeline, warranty, cancellation and payment terms are set out in the contract for each project. If anything on this site differs from your contract, the contract applies. We do not take payments through this website.</p>
+  <h2>Photographs and the 3D house</h2>
+  <p>Photographs show our own sites. The animated house on the home page is an illustration of how a house is built, not a completed project. Please ask before reusing any of it.</p>
+  <h2>Complaints</h2>
+  <p>Tell us first and give us the chance to put it right: <a href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a> or <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>Law</h2>
+  <p>These terms are governed by the laws of Nepal.</p>
+</Text>

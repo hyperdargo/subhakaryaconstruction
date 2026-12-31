@@ -1,0 +1,19 @@
+---
+import Text from '../layouts/Text.astro';
+import { site } from '../data/site';
+---
+<Text title="Privacy Policy – Subhakarya Construction" description="What personal information Subhakarya Construction collects through this website, why we use it, how long we keep it and how to have it corrected or deleted." heading="Privacy policy" lead="Short version: we keep what you type in the enquiry form, use it to call you back, and nothing else." path="/privacy/">
+  <h2>What this website collects</h2>
+  <p>When you send the enquiry form, we store your name, phone number, email address if you give one, area, the work you need and your message in our own office system. If you choose WhatsApp instead, it opens with the same message, and it goes there only if you press send.</p>
+  <p>The public pages have no analytics, advertising trackers or cookies. To stop spam, the form keeps the internet address it was sent from for one day.</p>
+  <h2>What we do with it</h2>
+  <ul><li>We use your details to call you back, arrange a site visit and prepare an estimate.</li><li>We do not sell them or pass them to anyone for marketing.</li><li>Only our office staff, and the engineer sent to your site, can see them.</li></ul>
+  <h2>How long we keep it</h2>
+  <p>If you hire us, we keep project records for as long as the work, any follow-up and our tax records require. If you do not, ask us and we will delete your details.</p>
+  <h2>Staff location</h2>
+  <p>Our engineers use a staff app that records their own route to a site while they have tracking switched on. It does not track customers. The staff login uses one cookie to keep them signed in.</p>
+  <h2>Other companies</h2>
+  <p>WhatsApp, your email provider, Google Maps, Facebook, Instagram, TikTok and LinkedIn have their own policies. They apply once you open a link to them.</p>
+  <h2>Your rights</h2>
+  <p>You can ask what we hold about you, have it corrected, or have it deleted. Write to <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a>. If you are enquiring for someone under 18, a parent or guardian should contact us.</p>
+</Text>
