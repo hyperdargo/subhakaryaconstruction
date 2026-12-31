@@ -1,6 +1,40 @@
-# Subhakarya Construction website
+# Subhakarya Construction
 
-Static site (Astro). English at `/`, Nepali home page at `/ne/`.
+[![Subhakarya Construction](public/share.jpg)](https://subhakaryaconstruction.com/)
+
+**Live site: [subhakaryaconstruction.com](https://subhakaryaconstruction.com/)** · [नेपाली](https://subhakaryaconstruction.com/ne/)
+
+Website and office system for Subhakarya Construction, a building, waterproofing and renovation company in New Baneshwor, Kathmandu, Nepal.
+
+## What is inside
+
+- **Public website**: a static Astro site. English at `/`, Nepali home page at `/ne/`.
+- **3D house**: a Three.js house that is built stage by stage as you scroll. Still images take its place when 3D or motion is not available.
+- **Service pages**: [ten services](https://subhakaryaconstruction.com/services/), from house construction to seepage inspection.
+- **Enquiry form**: sends to the office system or opens WhatsApp.
+- **Office system** at `/crm/`: customers, visits, trips, staff and website content.
+- **Trip app** at `/crm/track/`: engineers record site trips from their phone.
+
+## Built with
+
+| Part | Technology |
+| --- | --- |
+| Website | Astro 7, TypeScript, CSS |
+| 3D house | Three.js |
+| Office system | PHP 8.1+, MySQL or MariaDB, Leaflet maps |
+| Tests | Node test runner, Playwright, axe-core |
+
+## Project layout
+
+```
+src/pages/        website pages
+src/components/   page sections
+src/data/         text, services and business details
+src/scripts/      enquiry form and 3D house
+public/crm/       office system (PHP)
+tests/            unit, browser and office system tests
+tools/            build and image scripts
+```
 
 ## Run it
 
